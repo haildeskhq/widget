@@ -110,6 +110,8 @@ export interface BubbleConfig {
 }
 
 export interface OrgConfig {
+  /** False when the business's plan doesn't cover this website. */
+  siteAllowed?: boolean;
   greeting: string;
   position: 'bottom-right' | 'bottom-left';
   primaryColor: string;
