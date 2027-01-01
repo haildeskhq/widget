@@ -105,6 +105,8 @@ export class HaildeskWidget {
 
   async init(): Promise<void> {
     await Promise.all([this.loadOrgConfig(), this.loadFaqs()]);
+    // The business uses the widget on another website. Say so only to them, in their dashboard.
+    if (this.orgConfig.siteAllowed === false) return;
     this.createShadowDOM();
     this.renderBubble();
     this.renderWindow();
